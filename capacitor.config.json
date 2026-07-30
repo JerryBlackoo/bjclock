@@ -1,0 +1,15 @@
+{
+  "appId": "com.bjclock.app",
+  "appName": "北京时间",
+  "webDir": "src",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "DARK",
+      "hidden": true
+    }
+  }
+}

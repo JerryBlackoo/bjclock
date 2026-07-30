@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>北京时间数字时钟</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        height: 100dvh;
+        background: #000;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Arial", "Microsoft YaHei", sans-serif;
+        overflow: hidden;
+    }
+
+    .clock {
+        text-align: center;
+    }
+
+    .time {
+        font-size: 18vw;
+        font-weight: bold;
+        letter-spacing: 8px;
+    }
+
+    .date {
+        margin-top: 20px;
+        font-size: 4vw;
+        color: #aaa;
+    }
+
+    .city {
+        margin-top: 10px;
+        font-size: 3vw;
+        color: #777;
+    }
+
+    button {
+        position: fixed;
+        bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+        right: calc(30px + env(safe-area-inset-right, 0px));
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 10px;
+        border: none;
+        background: white;
+        color: black;
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="clock">
+
+    <div class="time" id="time">
+        00:00:00
+    </div>
+
+    <div class="date" id="date">
+        2026年1月1日 星期四
+    </div>
+
+    <div class="city">
+        中国标准时间 UTC+8
+    </div>
+
+</div>
+
+
+<button onclick="fullscreen()">全屏</button>
+
+
+<script>
+
+function updateClock(){
+
+    // 获取北京时间
+    const now = new Date();
+
+    const utc = now.getTime() 
+        + now.getTimezoneOffset() * 60000;
+
+    const bj = new Date(
+        utc + 8 * 3600000
+    );
+
+
+    let h = String(bj.getHours()).padStart(2,'0');
+    let m = String(bj.getMinutes()).padStart(2,'0');
+    let s = String(bj.getSeconds()).padStart(2,'0');
+
+
+    document.getElementById("time")
+        .innerHTML = `${h}:${m}:${s}`;
+
+
+    let year = bj.getFullYear();
+    let month = bj.getMonth()+1;
+    let day = bj.getDate();
+
+
+    let week=[
+        "星期日",
+        "星期一",
+        "星期二",
+        "星期三",
+        "星期四",
+        "星期五",
+        "星期六"
+    ];
+
+
+    document.getElementById("date")
+        .innerHTML =
+        `${year}年${month}月${day}日 ${week[bj.getDay()]}`;
+
+}
+
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+
+
+function fullscreen(){
+
+    if(document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen();
+    }
+
+}
+
+
+</script>
+
+
+</body>
+</html>

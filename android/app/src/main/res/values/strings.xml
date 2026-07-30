@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">北京时间</string>
+    <string name="title_activity_main">北京时间</string>
+    <string name="package_name">com.bjclock.app</string>
+    <string name="custom_url_scheme">com.bjclock.app</string>
+</resources>

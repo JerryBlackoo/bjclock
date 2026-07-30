@@ -1,0 +1,27 @@
+# --- Node ---
+node_modules/
+npm-debug.log*
+
+# --- Android 构建产物 ---
+android/app/build/
+android/build/
+android/.gradle/
+android/.idea/
+android/capacitor-cordova-android-plugins/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- 本机环境（不要提交！）---
+android/local.properties
+local.properties
+
+# --- IDE ---
+.idea/
+.vscode/
+*.iml
+
+# --- 系统垃圾 ---
+.DS_Store
+Thumbs.db
