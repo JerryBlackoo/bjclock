@@ -1,0 +1,5 @@
+# 构建中间产物
+out/
+# 本地 debug 签名密钥（构建时自动生成）
+debug.keystore
+*.idsig

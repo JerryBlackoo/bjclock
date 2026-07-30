@@ -328,6 +328,22 @@ cd android && ./gradlew clean
 
 ---
 
+## Native C 极简版（12 KB APK）
+
+在 [`native-c/`](native-c/) 目录下有一个用**纯 C + NDK Native Activity** 重写的版本，APK 体积从 4 MB 压缩到 **12 KB**（缩小 330 倍），LED 数码管外观（尖角段、鬼影底纹、冒号闪烁）。
+
+| 指标 | Capacitor 版（本目录） | Native C 版（native-c/） |
+|------|----------------------|------------------------|
+| APK 大小 | 4 MB | **12 KB** |
+| 代码 | HTML + Java + Capacitor 框架 | 纯 C：`main.c` + `clock_draw.h` |
+| DEX | 8.5 MB | **无**（零 Java 代码） |
+| 渲染 | WebView | 直接操作像素缓冲 |
+| 沉浸式 | 有（手势下滑呼出系统栏） | 无（简单全屏） |
+
+详见 [native-c/README.md](native-c/README.md)。
+
+---
+
 ## License
 
 MIT
