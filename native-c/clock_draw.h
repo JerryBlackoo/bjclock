@@ -80,9 +80,13 @@ static void draw_digit(int digit, int x, int y, int w, int h)
 {
     if (digit < 0 || digit > 9) return;
 
-    int t  = h / 8; if (t < 4) t = 4;      /* 段厚：加粗保证可读性 */
+    int t  = h / 8;
+    int tw = w * 2 / 11;      /* 厚度同时受宽度约束（真 LED 宽厚比 ~5.5），
+                                 否则窄数字的横段会被两个尖角挤成菱形 */
+    if (t > tw) t = tw;
+    if (t < 4) t = 4;
     int ht = t / 2;
-    int gp = t / 6; if (gp < 2) gp = 2;    /* 段间缝隙 */
+    int gp = t / 8; if (gp < 2) gp = 2;    /* 缝隙收紧，段更连贯 */
 
     int ay = y + ht;                       /* a 中心 */
     int gy = y + h / 2;                    /* g 中心 */
@@ -145,8 +149,10 @@ static void draw_clock(uint32_t *buf, int W, int H, int S,
         for (int x = 0; x < W; x++) p[x] = LED_BG;
     }
 
-    /* 布局：6 数字 + 2 冒号，数字宽高比 5:11，尽量占满屏幕 */
-    int dw = W * 27 / 200;
+    /* 布局：6 数字 + 2 冒号，数字宽高比 5:11。
+     * 可用宽度必须计入斜切占用 dh/SLANT_DIV（顶部整行右移），
+     * 否则末位数字顶部会被右边缘裁掉。 */
+    int dw = W * 13 / 100;
     int dh = dw * 11 / 5;
     if (dh > H * 4 / 5) { dh = H * 4 / 5; dw = dh * 5 / 11; }
     int cw = dw / 2;
@@ -155,8 +161,9 @@ static void draw_clock(uint32_t *buf, int W, int H, int S,
     int sy = (H - dh) / 2;
     g_ybase = sy + dh;
 
-    /* 斜切会让顶部右移 dh/SLANT_DIV，左移 sx 补偿保持视觉居中 */
+    /* 斜切让顶部右移 dh/SLANT_DIV：左移半个斜切量，让倾斜后的内容居中 */
     sx -= dh / (2 * SLANT_DIV);
+    if (sx < 2) sx = 2;
 
     int t = dh / 8; if (t < 4) t = 4;
     int d[6] = { hour / 10, hour % 10, min / 10, min % 10, sec / 10, sec % 10 };
