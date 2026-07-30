@@ -151,12 +151,14 @@ static void draw_clock(uint32_t *buf, int W, int H, int S,
 
     /* 布局：6 数字 + 2 冒号，数字宽高比 5:11。
      * 可用宽度必须计入斜切占用 dh/SLANT_DIV（顶部整行右移），
-     * 否则末位数字顶部会被右边缘裁掉。 */
-    int dw = W * 13 / 100;
+     * 否则末位数字顶部会被右边缘裁掉。
+     * 字符间留 gap 间距，冒号格略宽形成 HH MM SS 分组呼吸感。 */
+    int dw = W * 11 / 100;
     int dh = dw * 11 / 5;
     if (dh > H * 4 / 5) { dh = H * 4 / 5; dw = dh * 5 / 11; }
-    int cw = dw / 2;
-    int total = 6 * dw + 2 * cw;
+    int cw  = dw * 3 / 5;
+    int gap = dw / 5;
+    int total = 6 * dw + 2 * cw + 7 * gap;
     int sx = (W - total) / 2;
     int sy = (H - dh) / 2;
     g_ybase = sy + dh;
@@ -172,9 +174,9 @@ static void draw_clock(uint32_t *buf, int W, int H, int S,
     for (int i = 0; i < 6; i++) {
         if (i == 2 || i == 4) {
             draw_colon(x, sy, cw, dh, t, (sec % 2) == 0);
-            x += cw;
+            x += cw + gap;
         }
         draw_digit(d[i], x, sy, dw, dh);
-        x += dw;
+        x += dw + gap;
     }
 }
